@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #div2 {
+            height: 250px;
+            width: 280px;
+            background-color: white;
+            padding: 20px;
+        }
+        #title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        #inp1 {
+            width: 235px;
+            height: 30px;
+            margin-bottom: 15px;
+        }
+        #fromCurrency, #toCurrency {
+            width: 120px;
+            height: 30px;
+            margin-bottom: 15px;
+        }
+        #btn {
+            color: white;
+            background: blue;
+            width: 240px;
+            height: 35px;
+            border: none;
+            margin-bottom: 15px;
+        }
+        #div1 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<center><div id="div2">
+  <div id="title">Currency Converter</div>
+  <input type="number" id="inp1"/>
+    <select id="fromCurrency">
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+        <option value="JPY">JPY</option>
+    </select>
+    <select id="toCurrency">
+        <option value="EUR">EUR</option>
+        <option value="USD">USD</option>
+        <option value="JPY">JPY</option>
+    </select>
+  <input type="button" id="btn" value="Convert" onclick="convertValue();"/>
+  <div id="div1"></div>
+</div></center>
+<script>
+  function convertValue(){
+   const exchangeRates = {
+    USD: { EUR: 0.85, JPY: 110 },
+    EUR: { USD: 1.18, JPY: 129.53 },
+    JPY: { USD: 0.0091, EUR: 0.0077 }
+  }
+
+  let amount=document.getElementById('inp1').value;
+  let currencyFrom=document.getElementById('fromCurrency').value;
+  let currencyTo=document.getElementById('toCurrency').value;
+  if(currencyFrom===currencyTo){
+  document.getElementById('div1').innerHTML=amount + currencyTo;
+  return;
+  }
+  let convertedAmount= amount * exchangeRates[currencyFrom][currencyTo];
+  document.getElementById('div1').innerHTML=convertedAmount.toFixed(2);
+
+  }
+</script>
+
+
+
+</body>
+</html>

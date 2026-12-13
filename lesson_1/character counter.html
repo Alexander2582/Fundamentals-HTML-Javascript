@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+<style>
+body{
+background:#d8d8d896;
+}
+#title{
+margin-bottom:10px;
+margin-top:15px;
+font-size:30px;
+font-weight:1000;
+}
+#one{
+height:300px;
+width:300px;
+box-shadow:0px 0px 7px 3px grey;
+border-radius: 10px;
+background-color:white;
+}
+#txt{
+height:150px;
+width:280px;
+}
+#btn1{
+width:120px;
+height:30px;
+border:none;
+background-color:blue;
+color:white;
+margin-right:5px;
+}
+#btn2{
+width: 80px;
+height:30px;
+border:none;
+background-color:red;
+color:white
+}
+</style>
+</head>
+<body>
+<center>
+  <div id="one">
+    <div id="title"> Character Counter </div>
+    <textarea type="text" id="txt" placeholder="Enter your text here..."></textarea>
+    <input type="button" value="Count Characters" id="btn1" onclick="countCharacters();"/>
+    <input type="button" value="Clear Text" id="btn2" onclick="clearData();"/>
+    <div id="two"></div>
+  </div>
+</center>
+<script>
+   function clearData(){
+   let empty='';
+   document.getElementById('txt').value=empty;
+   }
+   function countCharacters(){
+   let txt=document.getElementById('txt').value;
+   let len= txt.length;
+   document.getElementById('two').innerHTML= "Characters: "+ len;
+   }
+</script>
+</body>
+</html>

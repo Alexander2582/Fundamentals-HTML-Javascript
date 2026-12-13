@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div>
+  <input id="split" type="text"/>
+</div>
+<div>
+  <input type="button" value="split" onclick="splitName();"/>
+</div>
+<div id="one">
+
+</div>
+<div>
+    <input id="two" type="text"/>
+</div>
+<div>
+    <input id="three" type="text"/>
+</div>
+<div>
+    <input type="button" value="concat" onclick="concatTwo();"/>
+</div>
+<div id="four">
+
+</div>
+<div id="five">
+
+</div>
+<div>
+    <input type="button" value="line through" onclick="lineThrough();"/>
+</div>
+<div>
+    <input type="button" value="clear" onclick="clr();"/>
+</div>
+<div>
+    <input type="button" value="replace" onclick="rep();"/>
+</div>
+
+<script>
+  function splitName(){
+  let characters= document.getElementById('split').value;
+  console.log(characters);
+  let spl= characters.split('');
+  document.getElementById('one').innerHTML=spl;
+  }
+    function concatTwo(){
+    let character= document.getElementById('two').value;
+    let cha= document.getElementById('three').value;
+    const result = character.concat(' ', cha); //
+    document.getElementById('four').innerHTML= result;
+    }
+    function lineThrough(){
+    let name1= document.getElementById('two').value;
+    console.log(name1);
+    document.getElementById('five').innerHTML=name1;
+    document.getElementById('five').style.textDecoration='line-through';
+    }
+    function clr(){
+    let name2= document.getElementById('two').value;
+
+    document.getElementById('five').innerHTML=name2;
+    document.getElementById('five').style.textDecoration='none';
+    }
+    function rep(){
+    let name3= document.getElementById('two').value;
+    let rpl= name3.replace(name3, 'JavaScript');
+    let message= `Old value is ${name3} and new value is ${rpl}`;
+    document.getElementById('four').innerHTML=message;
+    }
+
+</script>
+</body>
+</html>

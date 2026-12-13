@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+  <style>
+    body {
+        background: #ededed;
+    }
+    #title {
+        font-size: 30px;
+        font-weight: 900;
+        margin-bottom: 25px;
+    }
+    #div1 {
+        height: 150px;
+        width: 300px;
+        border: 1px solid #cccccc;
+        margin-top: 20px;
+        background: white;
+    }
+    #btn {
+        background: #12a612;
+        color: white;
+        border: none;
+        border-radius: 3px;
+        width: 283px;
+        float: left;
+        margin-left: 7px;
+        height: 30px;
+    }
+    #div2 {
+        float: left;
+        margin-top: 7px;
+        margin-left: 7px;
+        margin-bottom: 3px;
+    }
+    #div3 {
+        float: left;
+        margin-left: 7px;
+        margin-top: 3px;
+    }
+    #inp1 {
+        width: 275px;
+        float: left;
+        margin-left: 7px;
+    }
+    #inp2 {
+        width: 275px;
+        float: left;
+        margin-left: 7px;
+        margin-top: 3px;
+        margin-bottom: 3px;
+    }
+    #div4 {
+        margin-bottom: 3px;
+
+    }
+    #div5 {
+        margin-bottom: 3px;
+
+    }
+    #div6 {
+        margin-bottom: 3px;
+
+    }
+    #div8 {
+        margin-bottom: 3px;
+
+    }
+    #img1{
+      width:60px;
+      height:60px;
+    }
+    #img2{
+      width:60px;
+      height:60px;
+    }
+    #img3{
+      width:60px;
+      height:60px;
+    }
+    #img4{
+      width:60px;
+      height:60px;
+    }
+    #img5{
+      width:60px;
+      height:60px;
+    }
+  </style>
+</head>
+<body>
+<center>
+  <div id="title">Restaurant Order System</div>
+  Select Category:
+  <select id="category">
+    <option id="all" value="All">All</option>
+    <option id="main" value="Main">Main</option>
+    <option id="appetizer" value="Appetizer">Appetizer</option>
+    <option id="dessert" value="Dessert">Dessert</option>
+    <option id="soup" value="Soup">Soup</option>
+  </select>
+
+  <div id="menu">
+    <div id="div4"><img id="img1" src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Eq_it-na_pizza-margherita_sep2005_sml.jpg"/> Pizza($5) Producer: Pizza Hut Available: 5</div>
+    <div id="div5"><img id="img2" src="https://res.cloudinary.com/norgesgruppen/images/c_scale,dpr_auto,f_auto,q_auto:eco,w_1600/ol1owjx4oqyfeulp0yhc/klassisk-pasta-carbonara"/> Pasta($3) Producer: Barilla Available: 10</div>
+    <div id="div6"><img id="img3" src="https://images.immediate.co.uk/production/volatile/sites/30/2014/05/Epic-summer-salad-hub-2646e6e.jpg"/> Salad($1.5) Producer:Green Farm Available: 20</div>
+    <div id="div8"><img id="img4" src="https://images.immediate.co.uk/production/volatile/sites/2/2016/08/25097.jpg?quality=90&crop=2px,151px,596px,542px&resize=556,505"/> Soup($2) Producer: Campbell's Available: 15</div>
+    <div id="div10"><img id="img5" src="https://flouringkitchen.com/wp-content/uploads/2023/07/BW1A4089-2.jpg"/> Cake($4) Producer: Sweet Delights Available: 6</div>
+  </div>
+
+  <div id="div1">
+    <div id="div2">Dish Name:</div>
+    <input id="inp1" type="text"/>
+    <div id="div3">Quantity:</div>
+    <input id="inp2" type="number"/>
+    <input id="btn" type="button" value="Place Order" onclick="order();"/>
+  </div>
+  <div id="div7"></div>
+  <div id="div9"></div>
+  <div id="div11"></div>
+</center>
+<script>
+  let menu = {
+      Pizza: { image: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Eq_it-na_pizza-margherita_sep2005_sml.jpg', price: 5, quantity: 5, category: 'Main', producer: 'Pizza Hut' },
+      Pasta: { image: 'https://res.cloudinary.com/norgesgruppen/images/c_scale,dpr_auto,f_auto,q_auto:eco,w_1600/ol1owjx4oqyfeulp0yhc/klassisk-pasta-carbonara', price: 3, quantity: 10, category: 'Main', producer: 'Barilla' },
+      Salad: { image:'https://images.immediate.co.uk/production/volatile/sites/30/2014/05/Epic-summer-salad-hub-2646e6e.jpg', price: 1.5, quantity: 20, category: 'Appetizer', producer: 'Green Farm' },
+      Soup: { image:'https://images.immediate.co.uk/production/volatile/sites/2/2016/08/25097.jpg?quality=90&crop=2px,151px,596px,542px&resize=556,505', price: 2, quantity: 15, category: 'Soup', producer: 'Campbell' },
+      Cake: { image:'https://flouringkitchen.com/wp-content/uploads/2023/07/BW1A4089-2.jpg', price: 4, quantity: 6, category: 'Dessert', producer: 'Sweet Delights' }
+  };
+
+  let orderItems = {};
+
+
+  function displayMenu(){
+    let category=document.getElementById("category").value;
+
+    let dishList = document.getElementById("menu");
+    dishList.innerHTML = "";
+    for(let dish in menu){
+      if(category === "All" || menu[dish].category === category){
+
+         let listItem = document.createElement("li");
+         listItem.innerHTML = `<img src="${menu[dish].image}"  style="width: 60px; height: 60px;"> - ${dish} - $${menu[dish].price} - Available: ${menu[dish].quantity} - ${menu[dish].producer}`;
+         dishList.appendChild(listItem);
+
+      }
+
+    }
+
+  }
+  document.getElementById("category").addEventListener("change", function() {
+        displayMenu();
+    });
+  function order() {
+      let value1 = document.getElementById('inp1').value.trim();
+      let value2 = parseInt(document.getElementById('inp2').value);
+
+      if (!value1 || value2 <= 0) {
+          document.getElementById('div7').innerHTML = "Please enter valid dish name and quantity.";
+          return;
+      }
+
+      if (!menu[value1]) {
+          document.getElementById('div7').innerHTML = "Dish not found in menu";
+          return;
+      }
+
+      let dish = menu[value1];
+
+      if (dish.quantity < value2) {
+          document.getElementById('div7').innerHTML = "Not enough portions available.";
+          return;
+      }
+
+      dish.quantity -= value2;
+
+      if (!orderItems[value1]) {
+          orderItems[value1] = 0;
+      }
+      orderItems[value1] += value2;
+
+      let totalPrice = 0;
+
+      for (let item in orderItems) {
+          totalPrice += orderItems[item] * menu[item].price;
+      }
+
+      let discount = 0;
+
+      if (totalPrice >= 10) {
+          discount = totalPrice * 0.1;
+      }
+      if(dish.quantity <= 2){
+        document.getElementById("div11").innerHTML="This dish is running low on stock! Only " + dish.quantity + " left"
+      }
+      let finalPrice = totalPrice - discount;
+
+      document.getElementById('div7').innerHTML = `Your order is ${orderItems[value1]} ${value1} and the price is $${finalPrice}`;
+      document.getElementById('div9').innerHTML = `Total price is $${finalPrice}`;
+
+
+  }
+</script>
+</body>
+</html>

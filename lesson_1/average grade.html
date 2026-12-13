@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<script>
+    let calcAverage;
+    let students = {
+      "Ivan": [5, 4, 3, 5],
+      "Maria": [4, 5, 5, 4],
+      "Petr": [3, 3, 4, 5],
+      "Anna": [5, 5, 4, 5]
+      };
+    function averageNote(){
+
+
+      for(let student in students){
+        let grade=students[student];
+        //console.log(grade);
+        let sum=0;
+        for(let s=0;s<grade.length;s++){
+          sum=sum+grade[s];
+
+          calcAverage=sum/grade.length;
+
+        }
+        //console.log("sum= " +sum);
+        console.log("average: " +calcAverage);
+      }
+
+
+    }
+    averageNote();
+</script>
+</body>
+</html>

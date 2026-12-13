@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        body {
+            padding: 30px;
+            text-align: center;
+        }
+
+        input[type="button"] {
+            background-color: #333333;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin: 10px;
+        }
+
+        div {
+            background-color: white;
+            padding: 15px;
+            margin: 15px auto;
+            width: 250px;
+            height: 20px;
+            color: #333333;
+        }
+    </style>
+</head>
+<body>
+
+  <input type="button" value="Kamen" onclick="play('Kamen');"/>
+    <input type="button" value="Noznitsi" onclick="play('Noznitsi');"/>
+    <input type="button" value="Bumaga" onclick="play('Bumaga');"/>
+
+<div id="one">
+
+</div>
+  <div id="two">
+
+  </div>
+
+<script>
+
+  function play(choice){
+  let array=['Kamen','Noznitsi', 'Bumaga'];
+  let result;
+  let comp=array[Math.floor(Math.random()*3)];
+  console.log(comp);
+  if(comp===choice){
+    result='Draw';
+  }
+  else if((comp==='Kamen'&& choice==='Bumaga')||(comp==='Bumaga'&& choice==='Noznitsi')||(comp==='Noznitsi'&& choice==='Kamen')){
+    result='Player win';
+  }
+  else{
+    result='Computer win';
+  }
+
+    document.getElementById('one').innerHTML=result;
+    document.getElementById('two').innerHTML="Computer choice "+comp;
+  }
+
+</script>
+</body>
+</html>

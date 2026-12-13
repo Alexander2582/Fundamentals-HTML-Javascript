@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        #btn1{
+            width:150px;
+            border:1px solid black;
+            margin-top: 5px;
+            background-color:black;
+            color:white;
+        }
+    </style>
+</head>
+<body>
+<div> Izmenenie tsveta fona</div>
+<div>Nazmite na knopku</div>
+<input id="btn1" type="button" value="Izmenit tsvet"/>
+<div id="one"></div>
+<script>
+
+  let btn1=document.getElementById("btn1");
+  btn1.addEventListener("click", function(){
+  let arr=["blue", "red", "green", "black", "purple", "yellow", "orange"];
+  let randomColor= Math.floor(Math.random()*arr.length);
+  let selectColor= arr[randomColor];
+  document.body.style.backgroundColor=selectColor;
+  document.getElementById("one").innerHTML+=selectColor+" ";
+  });
+</script>
+</body>
+</html>

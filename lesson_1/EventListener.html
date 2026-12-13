@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+      #img1{
+      display:none;
+      }
+      #img2{
+      display:none;
+      }
+    </style>
+</head>
+<body>
+<input placeholder="input1" id="txt1" type="text">
+<input placeholder="input2" id="txt2" type="text">
+<input placeholder="input3" id="txt3" type="text">
+<input placeholder="input4" id="txt4" type="text">
+<img id="img1" src="eet.jpg">
+<img id="img2" src="cafe.jpg">
+<button id="btn1"> Privet </button>
+<button id="btn2"> Privet </button>
+<button id="btn3"> 0 </button>
+<button id="btn4"> image </button>
+<script>
+  let img1= document.getElementById("img1");
+  let btn1= document.getElementById("btn1");
+  btn1.addEventListener("click", function(){
+  btn1.textContent = "Poka";
+  img1.style.display = "block";
+  });
+
+  let btn2= document.getElementById("btn2");
+  btn2.addEventListener("mouseenter", function(){
+  btn2.textContent = "Poka";
+  btn2.style.background = "red";
+  btn2.style.width = "200px";
+  btn2.style.height = "200px";
+  });
+  btn2.addEventListener("mouseleave", function(){
+  btn2.textContent = "Privet";
+  });
+
+  let txt1= document.getElementById("txt1");
+  txt1.addEventListener("keydown", function(event){
+  if(event.key === "f"){
+  document.body.style.background = "black";
+  }
+  });
+
+  let txt2= document.getElementById("txt2");
+  txt2.addEventListener("keydown", function(event){
+  if(event.key === "8"){
+  document.body.style.background = "blue";
+  }
+  });
+
+  let txt3= document.getElementById("txt3");
+  txt3.addEventListener("mouseenter", function(){
+  //alert("privet");
+  });
+
+  let txt4= document.getElementById("txt4");
+  txt4.addEventListener("keydown", function(event){
+  if(event.key === "Enter"){
+  let value= document.getElementById("txt4").value;
+  alert(value);
+  }
+
+  });
+  let click= 0;
+  let btn3= document.getElementById("btn3");
+  btn3.addEventListener("click", function(){
+
+  click++;
+  btn3.textContent= "you clicked " + click;
+  });
+
+  let img2=document.getElementById("img2");
+  let btn4=document.getElementById("btn4");
+  btn4.addEventListener("mouseenter", function(){
+  img2.style.display="block";
+  });
+  btn4.addEventListener("mouseleave", function(){
+  img2.style.display="none";
+  });
+
+
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+  <style>
+    body {
+      padding: 30px;
+    }
+
+    div {
+      text-align: center;
+      margin: 15px;
+    }
+
+    input[type="button"] {
+      background-color: #333333;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+    }
+
+    table {
+      margin: 30px auto;
+      border-collapse: collapse;
+      width: 70%;
+    }
+
+    td {
+      border: 1px solid #cccccc;
+      background-color: white;
+      padding: 25px;
+      text-align: center;
+      width: 33.33%;
+      height: 50px;
+    }
+  </style>
+</head>
+<body>
+<div>
+  <input type="button" value="Add value" onclick="addData();"/>
+
+</div>
+<div>
+  <input type="button" value="Add borders" onclick="addBorders();"/>
+
+</div>
+<div >
+  <input type="button" value="Change background" onclick="changeBackground();"/>
+</div>
+
+<table>
+  <tr>
+    <td id="one">
+
+    </td>
+    <td id="two">
+
+    </td>
+    <td id="three">
+
+    </td>
+  </tr>
+  <tr>
+    <td id="four">
+
+    </td>
+    <td id="five">
+
+    </td>
+    <td id="six">
+
+    </td>
+  </tr>
+</table>
+
+
+
+<script>
+function addData(){
+  let arr=['hello world','how are you','my name is alex','i am 13 years old','i live in Belgium','i speak russian'];
+  document.getElementById('one').innerHTML= arr[0];
+  document.getElementById('two').innerHTML= arr[1];
+  document.getElementById('three').innerHTML= arr[2];
+  document.getElementById('four').innerHTML= arr[3];
+  document.getElementById('five').innerHTML= arr[4];
+  document.getElementById('six').innerHTML= arr[5];
+}
+
+let isChange=true;
+function addBorders(){
+  if(isChange){
+    document.getElementById('one').style.border= '3px solid black';
+    document.getElementById('two').style.border= '3px solid black';
+    document.getElementById('three').style.border= '3px solid black';
+    document.getElementById('four').style.border= '3px solid black';
+    document.getElementById('five').style.border= '3px solid black';
+    document.getElementById('six').style.border= '3px solid black';
+  }
+  else{
+    document.getElementById('one').style.border= '1px solid black';
+    document.getElementById('two').style.border= '1px solid black';
+    document.getElementById('three').style.border= '1px solid black';
+    document.getElementById('four').style.border= '1px solid black';
+    document.getElementById('five').style.border= '1px solid black';
+    document.getElementById('six').style.border= '1px solid black';
+  }
+  isChange=!isChange;
+}
+
+let isBackgroundBlue=true;
+function changeBackground(){
+  if(isBackgroundBlue){
+    document.getElementById('one').style.background= 'blue';
+    document.getElementById('two').style.background= 'blue';
+    document.getElementById('three').style.background= 'blue';
+    document.getElementById('four').style.background= 'blue';
+    document.getElementById('five').style.background= 'blue';
+    document.getElementById('six').style.background= 'blue';
+  }
+  else{
+    document.getElementById('one').style.background= 'red';
+    document.getElementById('two').style.background= 'red';
+    document.getElementById('three').style.background= 'red';
+    document.getElementById('four').style.background= 'red';
+    document.getElementById('five').style.background= 'red';
+    document.getElementById('six').style.background= 'red';
+  }
+  isBackgroundBlue=!isBackgroundBlue;
+}
+
+</script>
+</body>
+</html>

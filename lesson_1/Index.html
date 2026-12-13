@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <title>Title</title>
+  <style>
+
+    body {
+      padding: 30px;
+    }
+
+    div {
+      height:40px;
+      margin: 15px;
+      background:none;
+    }
+    #one, #two, #three, #five, #six, #seven{
+      background: none;
+    }
+    input[type="button"] {
+      background-color: #333333;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      border: 1px solid #cccccc;
+      background-color: white;
+    }
+
+    #result, #SQRTresult {
+      background:none;
+      padding: 12px;
+      margin: 15px;
+      width: 180px;
+      color: #333333;
+    }
+
+  </style>
+</head>
+<body>
+
+<!--<header>
+  My first website
+</header>
+<nav>
+  <ul>
+    <li>
+      <a href="#">Main </a>
+
+    </li>
+    <li>
+      <a href="#">Services </a>
+
+    </li>
+    <li>
+      <a href="#">Portfolio </a>
+
+    </li>
+    <li>
+      <a href="#">Contacts </a>
+
+    </li>
+  </ul>
+</nav>!-->
+
+
+  <div id="one">
+    <input type="button" value="Swap border" onclick="changeBorder()"/>
+  </div>
+  <div id="two">
+    <input type="button" value="calculate" onclick="alert(a+b)"/>
+  </div>
+  <div id="three">
+    <input type="button" value="calculate 2 digits" onclick="calculate();"/>
+  </div>
+  <div>
+    <input  type="button" value="SQRT" onclick="getSQRT();"/>
+  </div>
+  <div id="five">
+  <input id="firstDigit" type="text" placeholder="first digit"/>
+</div>
+<div id="six">
+  <input id="secondDigit" type="text" placeholder="second digit"/>
+</div>
+<div id="seven">
+  <input id="calculateSQRT" type="text" placeholder="SQRT digit"/>
+</div>
+<div id="result">
+
+</div>
+<div id="SQRTresult">
+
+</div>
+
+
+<script type="text/javascript">
+
+  let currentdate= Date();
+  let a=5;
+  let b=3;
+  let s= a+b;
+
+
+  function getData(){
+      let firstname= "Braude";
+      let secondname= "Sacha";
+      let message= "Hello";
+      document.getElementById("fname").value=firstname;
+      document.getElementById("lname").value=secondname;
+      document.getElementById("msg").innerHTML=message;
+  }
+  let flag= true;
+  function changeBorder(){
+    if(flag){
+      document.getElementById("firstDigit").style.border="5px solid black";
+      document.getElementById("secondDigit").style.border="5px solid black";
+      flag=true;
+    }
+  else{
+    document.getElementById("firstDigit").style.border="1px solid #d8d8d8";
+    document.getElementById("secondDigit").style.border="1px solid #d8d8d8";
+    flag=false;
+  }
+  flag=!flag;
+  }
+
+
+  function calculate(){
+  let c=parseInt(document.getElementById("firstDigit").value);
+  let d=parseInt(document.getElementById("secondDigit").value);
+  let suma=c+d;
+  document.getElementById("result").innerHTML=suma;
+  }
+  function getSQRT(){
+  let SQRTvalue= parseInt(document.getElementById("calculateSQRT").value);
+  let finalvalue= Math.sqrt(SQRTvalue);
+  document.getElementById("SQRTresult").innerHTML=finalvalue;
+  }
+  const num=[1,2,10,56];
+  console.log(num)
+
+
+
+
+
+
+const numbers = [10, 20, 30];
+let sum = 0;
+
+for (let i = 0; i < numbers.length; i++) {
+  sum += numbers[i];
+}
+
+let average = sum / numbers.length;
+console.log(average);
+
+
+const array_of_10 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+let every_second_value = [];
+
+for (let i = 0; i < array_of_10.length; i += 2) {
+  every_second_value.push(array_of_10[i]);
+}
+
+console.log(every_second_value);
+
+let myString = "hello";
+let length = 0;
+for (let char of myString) {
+    length++;
+}
+console.log(`${length}`);
+
+
+</script>
+</body>
+</html>

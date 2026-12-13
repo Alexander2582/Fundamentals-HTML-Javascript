@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+  <style>
+
+    body {
+      padding: 30px;
+    }
+
+    div {
+      background-color: white;
+      padding: 15px;
+      margin: 10px auto;
+      width: 400px;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      border: 1px solid #ccc;
+      margin: 5px;
+      width: 120px;
+    }
+
+    input[type="button"] {
+      background-color: #000000;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+    }
+
+    #result {
+      color: #000000;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+
+  </style>
+</head>
+<body>
+
+<div id="firstdigit">
+  <input id="six" type="text"/>
+  <input id="seven" type="text"/>
+  <span> =</span>
+  <span id="result"></span>
+
+</div>
+
+<div id="calculate+">
+  <input id="one" type="button" value="Calculate +" onclick="calculate()"/>
+
+</div>
+<div id="calculate-">
+  <input id="two" type="button" value="Calculate -" onclick="calculatetwo()"/>
+
+</div>
+<div id="calculate*">
+  <input id="three" type="button" value="Calculate *" onclick="calculatethree()"/>
+
+</div>
+<div id="calculate/">
+  <input id="four" type="button" value="Calculate /" onclick="calculatefour()"/>
+
+</div>
+<div id="clear">
+  <input id="five" type="button" value="clear" onclick="clearData()"/>
+
+</div>
+
+
+<script>
+  function clearData(){
+  let empty='';
+  document.getElementById('six').value=empty;
+  document.getElementById('seven').value=empty;
+  }
+
+ function calculate(){
+  let w=parseInt(document.getElementById("six").value);
+  let d=parseInt(document.getElementById("seven").value);
+
+
+
+  let flag = true;
+  if (isNaN(w) || isNaN(d)) {
+    flag = false;
+  }
+  if (flag) {
+    let suma = parseInt(w) + parseInt(d);
+    document.getElementById("result").innerHTML = suma;
+  } else {
+
+    let errorSound = new Audio("1.mp3");
+    errorSound.play();
+  }
+}
+
+
+
+  function calculatetwo(){
+  let r=parseInt(document.getElementById("six").value);
+  let u=parseInt(document.getElementById("seven").value);
+
+
+  let flag = true;
+  if (isNaN(r) || isNaN(u)) {
+    flag = false;
+  }
+  if (flag) {
+    let suma = parseInt(r) - parseInt(u);
+    document.getElementById("result").innerHTML = suma;
+  } else {
+
+
+  }
+}
+
+  function calculatethree(){
+  let f=parseInt(document.getElementById("six").value);
+  let k=parseInt(document.getElementById("seven").value);
+
+
+  let flag = true;
+  if (isNaN(f) || isNaN(k)) {
+    flag = false;
+  }
+  if (flag) {
+    let suma = parseInt(f) * parseInt(k);
+    document.getElementById("result").innerHTML = suma;
+  } else {
+
+
+  }
+}
+
+  function calculatefour(){
+  let a=parseInt(document.getElementById("six").value);
+  let b=parseInt(document.getElementById("seven").value);
+
+  let flag = true;
+  if (isNaN(a) || isNaN(b)) {
+    flag = false;
+  }
+  if (flag) {
+    let suma = parseInt(a) / parseInt(b);
+    document.getElementById("result").innerHTML = suma;
+  } else {
+
+
+  }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+      body{
+        background:black;
+      }
+      #div1{
+        width:300px;
+        height:200px;
+      }
+      #textarea{
+        width:250px;
+        height:20px;
+      }
+      #txt1{
+        width:250px;
+
+      }
+      #txt2{
+        width:250px;
+      }
+      #div2{
+        color:white;
+      }
+      #div3{
+        color:white;
+      }
+    </style>
+</head>
+<body>
+<center>
+  <div id="div1">
+    Dobavlenie strok i podschet simvolov
+    <textarea id="textarea"></textarea>
+    <input type="text" id="txt1"/>
+    <input type="button" id="add" value="Dobavit" onclick="add();"/>
+    <input type="button" id="clear" value="Otchistit vse pole" onclick="clr();"/>
+    <input type="button" id="background" value="Vernut fon na tchernii" onclick="background();"/>
+    <input type="text" id="txt2"/>
+    <input type="button" id="calculate" value="Poshitat" onclick="calculate();"/>
+    <input type="checkbox" id="backgroundCheckbox"/>
+    <select id="colorDropdown">
+        <option value="brown">koritchnevii</option>
+        <option value="red">krasnii</option>
+    </select>
+    <div id="div2"></div>
+    <div id="div3"></div>
+  </div>
+</center>
+<script>
+
+  function add(){
+    let string=document.getElementById('txt1').value;
+    document.getElementById('textarea').value=string;
+  }
+  function clr(){
+    let empty='';
+    document.getElementById('txt1').value=empty;
+    document.getElementById('txt2').value=empty;
+    document.getElementById('textarea').value=empty;
+  }
+  function calculate(){
+    let string=document.getElementById('txt1').value;
+    let letter=document.getElementById('txt2').value;
+    let count=0;
+    for (let f=0;f<string.length;f++) {
+        if(letter === string[f]){
+            count++;
+        }
+    console.log(string.length-count);
+    }
+    if(letter.length>1){
+      alert("Please enter one letter");
+    }
+    else{
+      document.getElementById('div2').innerHTML=string.length-count;
+    }
+    document.getElementById('div3').innerHTML+= string + " ";
+  }
+  function background(){
+    document.body.style.background='black';
+  }
+
+
+
+  function checkBackground() {
+        var textarea = document.getElementById("textarea").value;
+        var checkbox = document.getElementById("backgroundCheckbox").checked;
+        if (checkbox && textarea.length > 10) {
+            document.body.style.background = 'brown';
+        } else {
+            // Устанавливаем цвет фона в зависимости от выбора в дропдауне
+            var selectedColor = document.getElementById("colorDropdown").value;
+            document.body.style.background = selectedColor;
+        }
+    }
+
+document.getElementById("colorDropdown").addEventListener("change", function(){
+    checkBackground();
+});
+</script>
+
+</body>
+</html>

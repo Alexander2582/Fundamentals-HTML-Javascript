@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+
+      body {
+        background: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+
+      #div1 {
+        background: white;
+        width: 280px;
+        min-height: 500px;
+        padding: 20px;
+        border-radius: 5px;
+        text-align: center;
+      }
+
+      #title {
+        margin-bottom: 15px;
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      #title2,
+      #title3 {
+        margin-bottom: 15px;
+        font-weight: bold;
+      }
+
+      #div2,
+      #div3 {
+        margin-top: 10px;
+        margin-bottom: 10px;
+      }
+
+      #inp1,
+      #inp2,
+      #name,
+      #newName {
+        width: 180px;
+        height: 25px;
+        border: 1px solid grey;
+        margin-bottom: 10px;
+      }
+
+      #level {
+        margin-bottom: 10px;
+        padding: 5px;
+      }
+
+      #startGame,
+      #randomName,
+      #addName,
+      #nameList,
+      #verification {
+        width: 185px;
+        height: 30px;
+        background: blue;
+        color: white;
+        border: none;
+        border-radius: 3px;
+        margin-bottom: 10px;
+      }
+
+      #verification {
+        display: none;
+        margin-top: 10px;
+      }
+
+      #bonusLevel {
+        display: none;
+      }
+
+      #div4 {
+        margin-top: 15px;
+        font-weight: bold;
+      }
+
+      #div5,
+      #div6,
+      #div7,
+      #div8,
+      #div9 {
+        margin-top: 10px;
+        margin-bottom: 10px;
+      }
+
+      #div8 {
+        color: red;
+      }
+
+      #div9 {
+        color: green;
+      }
+
+    </style>
+</head>
+<body>
+<center>
+  <div id="div1">
+    <div title2> Vedite vashe ima</div>
+    <input type="text" placeholder="Ima" id="name"/>
+    <input type="button" value="Sgenerirovat ima" id="randomName" onclick="randomName();"/>
+    <div id="div6"></div>
+    <input type="button" value="Pokozat spisok vcex imen" id="nameList"/>
+    <div id="div7"> </div>
+    <div id="title"> Ugodai nomer </div>
+    <select id="level">
+      <option value="easy"> Lehko (1-50) </option>
+      <option value="medium"> Sredne (1-100) </option>
+      <option value="hard"> trudno (1-200) </option>
+      <option value="mega hard" id="bonusLevel"> otchen trudno (1-500)</option>
+    </select>
+    <div id="div2"> Kolitchestvo popitok </div>
+    <input type="number" id="inp1"/>
+    <div id="div3"> Vedite tcheslo </div>
+    <input type="number" id="inp2"/>
+    <input type="button" id="startGame" value="Natchinat igru" onclick="gameStart();"/>
+    <input type="button" id="verification" value="Proverit" onclick="check();"/>
+    <div id="div4"></div>
+      <div id="div5"></div>
+    <div id="div8"></div>
+    <div id="div9"></div>
+  </div>
+</center>
+<script>
+  let startGame=document.getElementById('startGame');
+  startGame.addEventListener('click', function(){
+  verification.style.display= 'block';
+
+  });
+  let maxNumber;
+  let randomNum;
+  let attempt=0;
+  let array=['Alex', 'Vlad'];
+  let win=0;
+  let lose=0;
+  function gameStart(){
+
+      let level=document.getElementById('level').value;
+
+      if(level==='easy'){
+         maxNumber=50;
+      }
+      else if(level==='medium'){
+         maxNumber=100;
+      }
+      else if(level==='hard'){
+         maxNumber=200;
+      }
+      else if(level==='mega hard'){
+        maxNumber=500;
+      }
+      randomNum=Math.floor(Math.random()*maxNumber);
+      console.log(randomNum);
+      document.getElementById('div5').innerHTML=" ";
+  }
+
+
+  function check(){
+      let inp1=document.getElementById('inp1').value;
+      let inp2=document.getElementById('inp2').value;
+
+      let maxAttempt=parseInt(document.getElementById('inp1').value);
+      let guess=parseInt(document.getElementById('inp2').value);
+
+      if(guess<1 ){
+        alert("Please enter other number");
+        return;
+      }
+      if(guess===randomNum){
+        document.getElementById('div4').innerHTML="Correct";
+        win++;
+      }
+
+      else if(guess>randomNum){
+        document.getElementById('div4').innerHTML="The number is lower";
+
+      }
+      else if(guess<randomNum){
+        document.getElementById('div4').innerHTML="The number is higher";
+      }
+      attempt++;
+      console.log(attempt);
+      if(attempt>maxAttempt){
+        document.getElementById('div4').innerHTML="Not enough attempts";
+        lose++;
+      }
+      document.getElementById('div5').innerHTML+=guess+",";
+      document.getElementById('div9').innerHTML="win " +win;
+      document.getElementById('div8').innerHTML="lose " +lose;
+      if(win===3){
+      alert("The mega hard level is disponible");
+      bonusLevel.style.display= 'block';
+      }
+  }
+
+
+  function randomName(){
+
+    let name=document.getElementById('name').value;
+    let randName=array[Math.floor(Math.random()*array.length)];
+
+
+    if(name && !array.includes(name)){
+
+      array.push(name);
+
+    }
+    else if(array.includes(name)){
+      alert("This name is used");
+    }
+    else{
+      alert("Please enter a name");
+
+
+    }
+
+  }
+  let nameList = document.getElementById('nameList'); // Получаем элемент по ID
+
+if (nameList) {
+  nameList.addEventListener('click', function() {
+
+ document.getElementById('div7').innerText += array;
+});
+} else {
+  console.log("Элемент с id 'nameList' не найден.");
+
+  }
+
+</script>
+</body>
+</html>

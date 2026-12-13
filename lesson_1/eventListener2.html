@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        #btn1{
+        margin-left: 500px;
+        height: 40px;
+        width: 150px;
+        border:none;
+        }
+        #one{
+        margin-left:500px;
+        margin-top: 10px;
+        }
+        #two{
+        margin-left:500px;
+
+        }
+        #three{
+        margin-left:500px;
+
+        }
+    </style>
+</head>
+<body>
+
+<button id="btn1" onclick="choseElement();"> click to choose element </button>
+<div id="one">
+   Element:
+</div>
+<div id="two">
+    number of click:
+</div>
+<div id="three">
+    number of color:
+</div>
+<script>
+    function choseElement(){
+    let arr=["mango", "apple", "orange", "banan"];
+    let randomIndex= Math.floor(Math.random()*arr.length);
+    let selectElement= arr[randomIndex];
+    document.getElementById("one").innerHTML= "Element: " + selectElement;
+    }
+
+    let click= 0;
+
+    let btn1=document.getElementById("btn1");
+    btn1.addEventListener("click", function(){
+
+
+
+    click++;
+    document.getElementById("two").innerHTML= "number of click: " + click;
+    });
+    let color= 0;
+
+
+    addEventListener("keydown", function(event){
+    if(event.key === "f"){
+    let array=["red", "blue", "green", "black"];
+    let randomColor= Math.floor(Math.random()*array.length);
+    let selectColor= array[randomColor];
+    console.log(randomColor);
+    console.log(selectColor);
+    btn1.style.backgroundColor = selectColor;
+    color++;
+    document.getElementById("three").innerHTML= "number of color: " + color;
+    }
+    });
+</script>
+</body>
+</html>

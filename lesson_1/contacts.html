@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<script>
+  let contacts=[];
+  function addContact(firstname, lastname, age){
+    let contact={
+        firstname: firstname,
+        lastname: lastname,
+        age:age,
+    };
+    contacts.push(contact);
+    console.log("contact: " + firstname  + " " + lastname + " added");
+  }
+  addContact("Vitali", "Brunovski", 34);
+  addContact("Alexander", "Braude", 14);
+  function showContacts(){
+    if(contacts.length===0){
+        console.log("please add contacts");
+    }
+    else{
+        for(let f=0;f<contacts.length;f++){
+            console.log("firstname: " + contacts[f].firstname + " lastname: "+ contacts[f].lastname + " age: " + contacts[f].age);
+        }
+    };
+  }
+  showContacts();
+</script>
+</body>
+</html>

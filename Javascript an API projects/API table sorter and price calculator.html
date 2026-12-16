@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        td{
+            border:1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <div id="container"></div>
+    <button onclick="loadInfo()">Load info</button>
+    <button onclick="printInfo()">Print info</button>
+    <input type="text" id="txt1"/>
+    <button onclick="calculate()">Calculate</button>
+    <div id="div1"></div>
+    <table id="productsTable">
+        <thead>
+            <tr>
+                <td onclick="sortTable(0)" id="ids" class="id">ID</td>
+                <td onclick="sortTable(1)" id="names" class="name">Название</td>
+                <td onclick="sortTable(2)" id="prices" class="price">Цена($)</td>
+                <td class="createdData">Дата создания</td>
+                <td class="updateData">Дата обновления</td>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    
+    <script>
+        
+        let ids=document.getElementById('ids');
+        async function loadInfo(){
+            let response= await fetch(`https://dummyjson.com/products`);
+            let data=await response.json();
+            
+            document.getElementById("div1").innerText = JSON.stringify(data, null, 2);
+            console.log("hello");
+            
+        }
+        async function printInfo(){
+            let response= await fetch(`https://dummyjson.com/products`);
+            let data=await response.json();
+            let container=document.getElementById('container');
+            const tableBody = document.querySelector("#productsTable tbody");
+            tableBody.innerHTML = ""; 
+            
+            for(let i=0;i<data.products.length;i++){
+
+                let user=data.products[i];
+                const row = document.createElement("tr"); 
+                row.innerHTML = `
+                    <td id="id" class="id">${user.id}</td>
+                    <td class="name">${user.title}</td>
+                    <td class="price">${user.price}</td>
+                    <td class="createdData">${user.meta.createdAt}</td>
+                    <td class="updateData">${user.meta.updatedAt}</td>
+                `;
+                
+                tableBody.appendChild(row);
+                
+            }
+            
+        }
+
+        async function calculate(){
+            let response= await fetch(`https://dummyjson.com/products`);
+            let data=await response.json();
+            let calculateWithout=parseInt(document.getElementById('txt1').value);
+            let sum=0;
+            let idsToExclude = [];
+            let excludedIdsFound = [];
+            let excludedIdsNotFound = [];
+            idsToExclude.push(calculateWithout);
+            
+            console.log("ids to exclude "+idsToExclude);
+            for(let i=0;i<data.products.length;i++){
+                let user=data.products[i];
+                if(idsToExclude.includes(user.id) || idsToExclude.includes(user.title) || idsToExclude.includes(user.meta.createdAt) || idsToExclude.includes(user.meta.updatedAt)){
+                    excludedIdsFound.push(user.id);
+                }
+                else{
+                    excludedIdsNotFound.push(user.id);
+                    sum+=user.price;
+                }
+            }
+            document.getElementById('div1').innerHTML="The total price is: "+sum;
+        }
+        function sortTable(columnIndex) {
+
+            // Get the table rows and remove the header.
+            let table = document.getElementById("productsTable");
+            let rows = Array.from(table.rows).slice(1);
+
+            // Generate the sorted rows.
+            let sortedRows = rows.sort((a, b) => {
+                let cellA = a.cells[columnIndex].innerText;
+                let cellB = b.cells[columnIndex].innerText;
+                return cellA.localeCompare(cellB);
+            });
+
+            // Update the table data.
+            sortedRows.forEach(row => table.tBodies[0].appendChild(row));
+
+        }
+        
+    </script>
+</body>
+</html>

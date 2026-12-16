@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color:black;
+        }
+        #title{
+            color:white;
+        }
+        #div1{
+            height:300px;
+            width:200px;
+            color:black;
+            background-color:white;
+        }
+        #addBooking{
+            color:white;
+            background-color:purple;
+        }
+        #clearBooking{
+            color:white;
+            background-color:purple;
+        }
+        #div2{
+            height:300px;
+            width:200px;
+            color:black;
+            background-color:white;
+        }
+        #div4{
+            height:300px;
+            width:200px;
+            color:black;
+            background-color:white;
+        }
+        #payMethod{
+            color:white;
+            background-color:purple;
+        }
+        #divPaypal{
+            display:none;
+        }
+        #divVISA{
+            display:none;
+        }
+        #divCrypto{
+            display:none;
+        }
+        #payInfo{
+            color:white;
+            background-color:purple; 
+        }
+        #div6{
+            height:150px;
+            width:200px;
+            color:black;
+            background-color:white;
+        }
+        #login{
+            color:white;
+            background-color:purple;
+        }
+        #div7{
+            height:150px;
+            width:200px;
+            color:black;
+            background-color:white;
+            display:none;
+        }
+        #addService{
+            color:white;
+            background-color:purple;
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <div id="title">Auto Service Management System</div>
+        <div id="div1">
+            Service type:
+            <select id="select">
+                <option id="oilChange">Oil change</option>
+                <option id="genInspect">General Inspection</option>
+            </select>
+            Car Model:
+            <input id="carModel" type="text"/>
+            Date:
+            <input id="date" type="date"/>
+            <input type="button" id="addBooking" value="Add Booking" onclick="addBooking();"/>
+            <input type="button" id="clearBooking" value="Clear Bookings" onclick="clearBookings();"/>
+        </div>
+        <div id="div2">
+            Current Booking:
+            <div id="div3"></div>
+        </div>
+        <div id="div4">
+            Payment Method:<br/>
+            <input type="radio" id="PayPal" name="method"/> 
+            PayPal <br/>
+            <input type="radio" id="VISA" name="method"/> 
+            Mastercard/VISA <br/>
+            <input type="radio" id="crypto" name="method"/>
+            Crypto<br/>
+            <input type="button" id="payMethod" value="Pay" onclick="paymentMethod();"/>
+            <div id="divPaypal">
+                Email:
+                <input type="email" id="email" placeholder="Enter email"/>
+            </div>
+            <div id="divVISA">
+                Payment details 
+                <input type="text" id="payDetails" placeholder="Enter payment details"/>
+                CVC:
+                <input type="text" id="CVC" placeholder="CVC"/>
+                Expiry date:
+                <input type="text" id="expiryDate" placeholder="MM/YY"/>
+            </div>
+            <div id="divCrypto">
+                Crypto:
+                <input type="text" id="nameCrypto" placeholder="Enter a crypto"/>
+            </div>
+            
+            <input type="button" id="payInfo" value="payment information" onclick="payInfo();"/>
+            <div id="div5"></div>
+        </div>
+        <div id="div6">
+            Admin password:
+            <input type="password" id="password" placeholder="Enter admin password"/>
+            <input type="button" id="login" value="Login" onclick="login();"/>
+        </div>
+        <div id="div7">
+            Add service type:
+            New service type:
+            <input type="text" id="newService" placeholder="Enter new service type"/>
+            <input type="button" id="addService" value="Add new service type" onclick="addService();"/>
+        </div>
+    </center>
+    <script>
+        let bookings=[];
+        let payMethods=[];
+        function addBooking(){
+            let select=document.getElementById('select').value;
+            let carModel=document.getElementById('carModel').value;
+            let date=document.getElementById('date').value;
+            let booking={
+                select: select,
+                carModel: carModel,
+                date: date
+            };
+            if(carModel==="" || date===""){
+                alert("Please enter a car model and a date")
+            }
+            else{
+                bookings.push(booking);
+                document.getElementById('div3').innerHTML=" "+booking.select+" "+booking.carModel+" "+booking.date;
+            }
+            
+        }
+        function clearBookings(){
+            document.getElementById('div3').innerHTML=" ";
+        }
+        function paymentMethod(){
+            let payPal=document.getElementById('PayPal').checked;
+            let visa=document.getElementById('VISA').checked;
+            let crypto=document.getElementById('crypto').checked;
+            let email=document.getElementById('email').value;
+            let payDetails=document.getElementById('payDetails').value;
+            let CVC=document.getElementById('CVC').value;
+            let expiryDate=document.getElementById('expiryDate').value;
+            let nameCrypto=document.getElementById('nameCrypto').value;
+            
+            if(payPal){
+                divPaypal.style.display='block';
+                
+                
+            }
+            else{
+                divPaypal.style.display='none';
+            }
+            if(visa){
+                divVISA.style.display='block';
+                
+                
+            }
+            else{
+                divVISA.style.display='none';
+            }
+            if(crypto){
+                divCrypto.style.display='block';
+                
+            }
+            else{
+                divCrypto.style.display='none';
+            }
+        }
+        function payInfo(){
+            let payPal=document.getElementById('PayPal').checked;
+            let visa=document.getElementById('VISA').checked;
+            let crypto=document.getElementById('crypto').checked;
+            let email=document.getElementById('email').value;
+            let payDetails=document.getElementById('payDetails').value;
+            let CVC=document.getElementById('CVC').value;
+            let expiryDate=document.getElementById('expiryDate').value;
+            let nameCrypto=document.getElementById('nameCrypto').value;
+            let payMethod={
+                email: email,
+                payDetails: payDetails,
+                CVC: CVC,
+                expiryDate: expiryDate,
+                nameCrypto: nameCrypto
+            }
+            payMethods.push(payMethod);
+            if(payPal){
+                
+                document.getElementById('div5').innerHTML="You payed with paypal and your email is: "+email;
+                return;
+            }
+            if(visa){
+                if(payDetails.length===16 && CVC!="" && expiryDate!=""){
+                    document.getElementById('div5').innerHTML="You payed with this card: "+payDetails;
+                }
+                else{
+                    alert("Please enter valid information");
+                }
+            }
+            if(crypto){
+                document.getElementById('div5').innerHTML="You payed with the crypto: "+nameCrypto;
+            }
+        }
+        function login(){
+            let password=document.getElementById('password').value;
+            if(password==="1234"){
+                div7.style.display='block';
+            }
+            else{
+                alert("Wrong password");
+            }
+        }
+        function addService(){
+            let newService=document.getElementById('newService').value;
+            let select = document.getElementById('select');
+            let option = document.createElement('option');
+            option.value = newService;
+            option.text = newService;
+            select.add(option);
+
+
+        }
+    </script>
+</body>
+</html>

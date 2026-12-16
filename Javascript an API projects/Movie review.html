@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let movies=[];
+        function addMovie(title, genre){
+            let movie={
+                title:title,
+                genre:genre,
+                reviews:[]
+            }
+            movies.push(movie);
+            console.log("The movie: "+title+" is added");
+        }
+        addMovie("venom", "action");
+        function addReview(title, review){
+            for(let f=0;f<movies.length;f++){
+                if(movies[f].title===title){
+                    movies[f].reviews.push(review);
+                    console.log("the review of: "+title+" is: "+review);
+                    return;
+                }
+                
+            }
+            console.log("Please add a review of a valid movie");
+        }
+        addReview("venom", "7/10");
+        addReview("venom", "8/10");
+        function showReview(title){
+            for(let s=0;s<movies.length;s++){
+                if(movies[s].title===title){
+                    console.log("The reviews of the film: "+movies[s].title+" is: "+movies[s].reviews);
+                }
+            }
+        }
+        showReview("venom");
+        function showMovieinfo(title){
+            for(let g=0;g<movies.length;g++){
+                if(movies[g].title===title){
+                    console.log("The reviews of the film: "+movies[g].title+" is: "+movies[g].reviews+" and the genre is: "+movies[g].genre);
+                }
+                else{
+                    console.log("movie not found");
+                }
+            }
+        }
+        showMovieinfo("red one");
+    </script>
+</body>
+</html>

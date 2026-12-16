@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let student=[];
+        function addStudent(name){
+            student.push({name:name, grade:[]});
+            console.log("student: " +name+" is added");
+        }
+        addStudent("Ivan");
+        function addGrade(name,grade){
+            for(let f=0;f<student.length;f++){
+                if(student[f].name===name){
+                    student[f].grade.push(grade);
+                }
+                
+            }
+            console.log("grade: "+grade+" is added to: "+name);
+        }
+        addGrade("Ivan",5);
+        addGrade("Ivan",7);
+        function showGrade(){
+            for(s=0;s<student.length;s++){
+                console.log("Grade for "+student[s].name+" is: "+student[s].grade);
+            }
+        }
+        showGrade()
+        function calcAverage(name){
+            let sum=0;
+            
+            for(let r=0;r<student.length;r++){
+                if(student[r].name===name){
+                    console.log("name: "+student[r].name);
+                    
+                    for(let d=0;d<student[r].grade.length;d++){
+                        sum=sum+student[r].grade[d];
+                        console.log("sum: "+sum);
+                        let calculateAverage=sum/student[r].grade.length;
+                        console.log("average grade: "+calculateAverage);
+                    }
+                    
+                        
+                    
+                }
+                    
+            }
+            
+            
+        }
+        calcAverage("Ivan");
+    </script>
+</body>
+</html>

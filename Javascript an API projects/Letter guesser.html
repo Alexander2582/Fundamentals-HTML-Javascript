@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        
+        const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        let randomIndex=Math.floor(Math.random()*alphabet.length);
+        let randomElement=alphabet[randomIndex];
+        function randomLet(){
+            console.log(randomElement);
+        }
+
+        randomLet();
+        let attempts=5;
+        let guesses=[];
+        function guess(letter){
+            
+                
+            
+            guesses.push(letter);
+            if(letter===randomElement){
+                console.log("you win");
+            }
+            else{
+                attempts--;
+                if(attempts>0){
+                    if(guesses>randomElement){
+                    
+                        console.log("your guess "+guesses+ " is incorect the letter is sooner in the alphabet, you have: "+attempts+" guesses left");
+                
+                     }
+                    else{
+                            console.log("your guess "+guesses+" is incoret the letter is later in the alphabet, you have: "+attempts+" guesses left");
+                        }
+                }
+            }
+                
+                
+            
+            
+            
+        }
+        guess("I");
+        guess("P");
+        guess("W");
+    </script>
+</body>
+</html>

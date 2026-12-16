@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    add a book
+    <div>
+        name
+        <input type="text" id="addName" placeholder="name"/>
+        Author
+        <input type="text" id="addAuthor"/>
+        Genre
+        <input type="text" id="addGenre"/>
+        Feedback
+        <input type="text" id="addFeedback"/>
+        <input type="button" value="add a book" onclick="addBook();"/>
+    </div>
+    <div id="div1"></div>
+    add a Feedback
+    <div>
+        name of the book
+        <input type="text" id="name2"/>
+        Feedback
+        <input type="text" id="feedback2"/>
+        <input type="button" value="add a feedback" onclick="addFeedback();"/>
+        <div id="div2"></div>
+    </div>
+    Rating
+    <div>
+        name of the book
+        <input type="text" id="name3"/>
+        Rating
+        <input type="text" id="addRating"/>
+        <input type="button" value="set rating" onclick="setRating();"/>
+    </div>
+    <div id="div3"></div>
+    find a book
+    <div>
+        Genre
+        <input type="text" id="genre2"/>
+        <input type="button" value="find a book" onclick="findBook();"/>
+        <div id="div4"></div>
+    </div>
+    information of the book
+    <div>
+        name of the book
+        <input type="text" id="name4"/>
+        <input type="button" value="find information" onclick="infoBook();"/>
+        <div id="div5"></div>
+    </div>
+    add to selected
+    <div>
+        name of the book
+        <input type="text" id="name5"/>
+        <input type="button" value="add to selected" onclick="addSelected();"/>
+        <div id="div6"></div>
+    </div>
+    show selected books
+    <input type="button" value="show selected books" onclick="showSelected();"/>
+    <div id="div7"></div>
+    delete of selected
+    <div>
+        name of the book
+        <input type="text" id="name6"/>
+        <input type="button" value="delete selected book"/>
+        <div id="div8"></div>
+    </div>
+    <div>
+        take a book home
+        name of the book
+        <input type="text" id="name7"/>
+        <input type="button" value="take home" onclick="takeHome();"/>
+        <div id="div9"></div>
+        show reading history
+        <input type="button" value="show reading history" onclick="showReadingHistory();"/>
+        <div id="div10"></div>
+    </div>
+    <script>
+        let historyBooks=[];
+        let addRating=[];
+        let selected=[];
+        let readingHistory=[];
+        function addBook(){
+            let addName=document.getElementById("addName").value;
+            let addAuthor=document.getElementById("addAuthor").value;
+            let addGenre=document.getElementById("addGenre").value;
+            let addFeedback=document.getElementById("addFeedback").value;
+            let books={
+                name: addName,
+                author: addAuthor, 
+                genre: addGenre,
+                feedback: addFeedback,
+                rating: addRating,
+                status: false
+            };
+            console.log(historyBooks);
+            historyBooks.push(books);
+            document.getElementById('div1').innerHTML="the name of the book is: "+books.name+" the author is: "+books.author+" the genre is: "+books.genre+" the feedback is: "+books.feedback;
+
+        }
+        function addFeedback(){
+            let name=document.getElementById('name2').value;
+            let newFeedback=document.getElementById('feedback2').value;
+            for(let i=0;i<historyBooks.length;i++){
+                if(name===historyBooks[i].name){
+                    historyBooks[i].feedback=newFeedback;
+                    document.getElementById('div2').innerHTML="the new feedback of "+name+" is: "+historyBooks[i].feedback;
+
+                }
+                else{
+                    document.getElementById('div2').innerHTML="the book is not found";
+                }
+
+            }
+
+        }
+        function setRating(){
+            let found=false;
+            let newRating=document.getElementById('addRating').value;
+            let name=document.getElementById('name3').value;
+            for(let j=0;j<historyBooks.length;j++){
+                if(name===historyBooks[j].name){
+                    addRating.push(newRating);
+                    historyBooks[j].rating=newRating;
+                    document.getElementById('div3').innerHTML="the rating of the book "+name+" is: "+historyBooks[j].rating;
+                    found=true;
+                    break;
+                }
+                
+            }
+            if(!found){
+                alert("Please enter a valid name");
+            }
+            
+        }
+        function findBook(){
+            let newGenre=[];
+            let genre=document.getElementById('genre2').value;
+
+            for(let f=0;f<historyBooks.length;f++){
+                if(genre===historyBooks[f].genre){
+                    newGenre.push(historyBooks[f]);
+                   
+                }
+                else{
+                    alert("Please enter a valid genre");
+                }
+            }
+            let output = "Books in genre '" + genre + "':\n";
+            for(let g=0;g<newGenre.length;g++){
+                output += '- ' + newGenre[g].name + ' — ' + newGenre[g].author + '\n';
+            }
+            document.getElementById('div4').innerHTML=output
+            console.log(newGenre);
+        }
+        function infoBook(){
+            let found=false;
+            let name=document.getElementById('name4').value;
+            for(let r=0;r<historyBooks.length;r++){
+                if(name===historyBooks[r].name){
+                    
+
+                    document.getElementById('div5').innerHTML="the author of the book "+name+" is: "+historyBooks[r].author+" the genre is: "+historyBooks[r].genre+" the feedback is: "+historyBooks[r].feedback+" the rating is: "+historyBooks[r].rating;
+                    found=true;
+                    break;
+                }
+                
+            }
+            if(!found){
+                alert("Please enter a valid book");
+            }
+        }
+        function addSelected(){
+            let found=false;
+            let name=document.getElementById('name5').value;
+            for(let d=0;d<historyBooks.length;d++){
+                if(name===historyBooks[d].name){
+                    selected.push(historyBooks[d]);
+                    console.log(selected);
+                    document.getElementById("div6").innerHTML="The book "+name+" is added to selected";
+                    found=true;
+                    break;
+                }
+            }
+            if(!found){
+                alert("Please enter a valid name");
+            }
+        }
+        function showSelected(){
+            let output="The books in selected are ";
+            for(let b=0;b<selected.length;b++){
+                output+=selected[b].name+" "+selected[b].author+" "+selected[b].genre+" "+selected[b].feedback+" "+selected[b].rating;
+            }
+            document.getElementById('div7').innerHTML=output;
+            if(selected.length===0){
+                alert("Please add books to selected");
+            }
+        }
+        function takeHome(){
+            let found=false;
+            let name=document.getElementById('name7').value;
+            for(let e=0;e<historyBooks.length;e++){
+                if(name===historyBooks[e].name){
+                    
+                    readingHistory.push(historyBooks[e]);
+                    console.log(readingHistory);
+                    document.getElementById('div9').innerHTML="The book "+name+" is take home";
+                    found=true;
+                    break;
+                }
+            }
+            if(!found){
+                alert("Please enter a valid name");
+            }
+        }
+        function showReadingHistory(){
+            let output="The books in reading history are ";
+            if(readingHistory.length===0){
+                alert("Please take a book home");
+                    
+            }
+            else{
+                for(let c=0;c<readingHistory.length;c++){
+                    
+                    let status='';
+                    let book=readingHistory[c];
+                    let button = '<button onclick="markAsRead(\'' + book.name + '\')">Отметить как прочитанную</button>';
+                    if(book.status){
+                        status="read";
+                    }
+                    else{
+                        status="not read";
+                    }
+                    output+=readingHistory[c].name+" "+readingHistory[c].author+" "+readingHistory[c].genre+" "+readingHistory[c].feedback+" "+readingHistory[c].rating+" "+status+" "+button+'\n';
+
+                }
+                document.getElementById('div10').innerHTML=output;
+            }
+            
+        }
+        function markAsRead(name){
+            for(let m=0;m<readingHistory.length;m++){
+                if(name===readingHistory[m].name){
+                    readingHistory[m].status=true;
+                }
+                
+            }
+            console.log(readingHistory);
+            showReadingHistory();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reqres API Users</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        #users { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+        .user-card { border: 1px solid #ddd; padding: 10px; border-radius: 8px; width: 200px; text-align: center; }
+        img { width: 100px; border-radius: 50%; }
+        button { margin-top: 20px; padding: 10px; font-size: 16px; }
+    </style>
+</head>
+<body>
+
+    <h1>Список пользователей</h1>
+    <div id="users"></div>
+    <button onclick="loadUsers()">Загрузить ещё</button>
+    <p id="p1">Users clicked: 0</p>
+    <p id="p2">Users non clicked: 12</p>
+    <script>
+        let page = 1;
+    
+        async function loadUsers() {
+            const response = await fetch(`https://reqres.in/api/users?page=${page}`);
+            const data = await response.json();
+    
+            const usersContainer = document.getElementById('users');
+            let usersNonClicked=12;
+            let usersClicked=0;
+            for (let i = 0; i < data.data.length; i++) {
+                const user = data.data[i];
+    
+                const userCard = document.createElement('div');
+                userCard.classList.add('user-card');
+                userCard.innerHTML = `
+                    <img src="${user.avatar}" alt="Аватар">
+                    <h3>${user.first_name} ${user.last_name}</h3>
+                    <p>Email: ${user.email}</p>
+                `;
+                userCard.onclick=function(){
+                    if(userCard.style.background==="blue"){
+                        userCard.style.background="white";
+                        usersNonClicked=usersNonClicked+1;
+                        usersClicked=usersClicked-1;
+                    }    
+                    else{
+                        userCard.style.background="blue";
+                        usersNonClicked=usersNonClicked-1;
+                        usersClicked=usersClicked+1;
+                    }
+                 
+      
+                    console.log("clicked: "+usersClicked);
+                    console.log("non clicked: "+usersNonClicked);
+                    document.getElementById('p1').innerHTML="Users clicked: "+usersClicked;
+                    document.getElementById('p2').innerHTML="Users non clicked: "+usersNonClicked;
+                }
+                
+                usersContainer.appendChild(userCard);
+            }
+            
+            page++;
+        }
+    
+        // Загружаем первую страницу при загрузке
+        loadUsers();
+    </script>
+    
+
+</body>
+</html>

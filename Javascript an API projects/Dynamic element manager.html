@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="item-container"></div>
+    <button id="create-item" onclick="createItem();">create element</button>
+    <button id="delete-all" onclick="deleteAll()">delete all</button>
+    <div id="count"></div>
+    <script>
+        let container=document.getElementById("item-container");
+        let count=0;
+        function randomColors(){
+            let colors=["blue", "red", "green", "orange"];
+            let randomIndex=Math.floor(Math.random()*colors.length);
+            let randomColor=colors[randomIndex];
+            console.log("color: " +randomColor); 
+            return randomColor;
+        }
+        let colors=["blue", "red", "green", "orange"];
+        let randomIndex=Math.floor(Math.random()*colors.length);
+        let randomColor=colors[randomIndex];
+        console.log("color: " +randomColor);
+        function createItem(){
+            console.log("random color: " +randomColor);
+            let newItem=document.createElement("div");
+            newItem.classList.add("item");
+            newItem.id="new-item" + count;
+            newItem.textContent=`element ${count}`;
+            container.appendChild(newItem);
+            newItem.style.backgroundColor=randomColors();
+            let update=document.createElement("button");
+            update.id="update";
+            update.textContent="update";
+            newItem.appendChild(update);
+            update.addEventListener("click", function(){
+                updateItem(newItem.id);
+            });
+
+            let deleteBtn=document.createElement("button");
+            deleteBtn.id="delete";
+            deleteBtn.textContent="delete";
+            newItem.appendChild(deleteBtn);
+            deleteBtn.addEventListener("click", function(){
+                deleteItem(newItem.id);
+            });
+
+            count++;
+            document.getElementById("count").innerHTML="number of elements: "+count;
+        }
+        function deleteItem(itemId){
+            let item=document.getElementById(itemId);
+            if(item){
+                container.removeChild(item);
+                count--;
+                document.getElementById("count").innerHTML =
+                    "number of elements: " + count;
+            }
+        }
+        function updateItem(itemId){
+            let item=document.getElementById(itemId);
+            if(item){
+                let newText=prompt("Enter new text");
+                if(newText){
+                    item.firstChild.textContent=`${newText}`;
+                }
+            }
+        }
+        function deleteAll() {
+            container.innerHTML = "";
+            count = 0;
+            document.getElementById("count").innerHTML =
+                "number of elements: " + count;
+        }   
+    </script>
+</body>
+</html>

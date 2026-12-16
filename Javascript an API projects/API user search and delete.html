@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reqres API Users</title>
+
+    <style>
+        body {font-family: Arial, sans-serif; text-align: center;}
+        #users {display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;}
+        .user-card {border: 1px solid #ddd; padding: 10px; border-radius: 8px; width: 200px; text-align: center;}
+        img {width: 100px; border-radius: 50%;}
+        button {margin-top: 20px; padding: 10px; font-size: 16px;}
+    </style>
+</head>
+
+<body>
+
+    <h1>Список пользователей</h1>
+
+    <input
+        type="search"
+        id="search"
+        placeholder="Search users..."
+    >
+
+    <div id="users"></div>
+
+    <button onclick="loadUsers()">Загрузить ещё</button>
+
+    <script>
+
+        let page = 1;
+
+        const usersContainer = document.getElementById('users');
+        const searchInput = document.getElementById('search');
+
+        async function loadUsers() {
+
+            try {
+
+                const response = await fetch(
+                    `https://reqres.in/api/users?page=${page}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("API Error: " + response.status);
+                }
+
+                const data = await response.json();
+
+                for (let user of data.data) {
+
+                    let userCard = document.createElement('div');
+
+                    userCard.classList.add('user-card');
+                    userCard.id = user.id;
+
+                    userCard.innerHTML = `
+                        <img src="${user.avatar}" alt="User Avatar">
+                        <h3>${user.first_name} ${user.last_name}</h3>
+                        <p>Email: ${user.email}</p>
+                    `;
+
+                    usersContainer.appendChild(userCard);
+
+                    let click = 0;
+
+                    
+                    userCard.onclick = function() {
+
+                        click++;
+
+                        console.log(userCard.id + " " + click);
+
+                        if (click === 2) {
+                            deleteUser(userCard.id);
+                        }
+
+                    };
+
+                }
+
+                page++;
+
+                filterUsers();
+
+            } catch (error) {
+
+                console.error(error);
+
+            }
+
+        }
+
+        
+        function deleteUser(cardId) {
+
+            let card = document.getElementById(cardId);
+
+            if (card) {
+                card.remove();
+            }
+
+        }
+
+        
+        function filterUsers() {
+
+            let search = searchInput.value.toLowerCase();
+
+            let cards = document.querySelectorAll('.user-card');
+
+            cards.forEach(card => {
+
+                let text = card.textContent.toLowerCase();
+
+                if (text.includes(search)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+
+        }
+
+        
+        searchInput.addEventListener('input', filterUsers);
+
+        
+        loadUsers();
+
+    </script>
+
+</body>
+</html>

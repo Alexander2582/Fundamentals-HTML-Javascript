@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reqres API Users</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        #users { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+        .user-card { border: 1px solid #ddd; padding: 10px; border-radius: 8px; width: 200px; text-align: center; }
+        img { width: 100px; border-radius: 50%; }
+        button { margin-top: 20px; padding: 10px; font-size: 16px; }
+    </style>
+</head>
+<body>
+
+    <h1>Список пользователей</h1>
+    <div id="users"></div>
+    <button onclick="loadUsers()">Загрузить ещё</button>
+    <button onclick="verifyUrl()">Verify url</button>
+    <div id="div1"></div>
+    <script>
+        let page = 1;
+    
+        async function loadUsers() {
+            const response = await fetch(`https://reqres.in/api/users?page=${page}`);
+            const data = await response.json();
+    
+            const usersContainer = document.getElementById('users');
+    
+            for (let i = 0; i < data.data.length; i++) {
+                const user = data.data[i];
+    
+                const userCard = document.createElement('div');
+                userCard.classList.add('user-card');
+                userCard.innerHTML = `
+                    <img src="${user.avatar}" alt="Аватар">
+                    <h3>${user.first_name} ${user.last_name}</h3>
+                    <p>Email: ${user.email}</p>
+                `;
+                usersContainer.appendChild(userCard);
+            }
+    
+            page++;
+        }
+    
+        // Загружаем первую страницу при загрузке
+        loadUsers();
+        async function verifyUrl(){
+            const response = await fetch(`https://reqres.in/api/users?page=${page}`);
+            const data = await response.json();
+                
+                let verified=data.support.url.match(/utm_source/);
+                if(verified){
+                    document.getElementById('div1').innerHTML="url contain utm_source";
+                }
+                else{
+                    document.getElementById('div1').innerHTML="url doesn't contain utm_source";
+                }
+            
+        }
+    </script>
+    
+
+</body>
+</html>

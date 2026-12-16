@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let workouts=[];
+        function addExercices(name,reps,weight){
+            let workout={
+                name:name,
+                reps:reps,
+                weight:weight
+            }
+            workouts.push(workout);
+            console.log("The exercice: "+name+" is added the number of reps is: "+reps+" and the weight is "+weight+"kg");
+        }
+        addExercices("push up", 10, 0)
+        function updateReps(newReps, name){
+            for(let f=0;f<workouts.length;f++){
+                if(workouts[f].name===name){
+                    workouts[f].reps=newReps
+                    console.log("The new number of reps for the "+name+" is: "+newReps);
+                }
+                else{
+                    console.log("Please enter a valid exercice");
+                }
+            }
+        }
+        updateReps(8, "push up");
+        function showWorkouts(){
+            for(let s=0;s<workouts.length;s++){
+                console.log("The exercice is: "+workouts[s].name+" the number of reps is: "+workouts[s].reps+" the weight is: "+workouts[s].weight+"kg");
+            }
+        }
+        showWorkouts();
+    </script>
+</body>
+</html>

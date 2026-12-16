@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #div1{
+            width:170px;
+        }
+        #title{
+            margin-bottom:10px;
+        }
+        #name{
+            margin:5px;
+        }
+        #word{
+            margin:5px;
+        }
+        #length{
+            margin:5px;
+        }
+        #includeNumber{
+            margin:5px;
+        }
+        #includeCharacters{
+            margin:5px;
+        }
+        #generate{
+            background-color:blue;
+            color:white;
+            border:none;
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <div id="title">Nickname Generator</div>
+    <div id="div1">
+        <input type="text" id="name" placeholder="Enter your name"/>
+        <input type="text" id="word" placeholder="Enter a word"/>
+        <input type="number" id="length" placeholder="Enter length"/>
+        <input type="number" id="nicknameNumber" placeholder="Number of nickname"/>
+        Include numbers:<input type="checkbox" id="includeNumber"/> 
+        Include characters:<input type="checkbox" id="includeCharacters"/> 
+        <input type="button" id="generate" value="Generate Nickname" onclick="generate();"/>
+        <div id="div2"></div>
+    </div>
+    </center>
+    
+    <script>
+        function generate(){
+            let name=document.getElementById("name").value;
+            let word=document.getElementById("word").value;
+            let length=document.getElementById("length").value;
+            let includeNumber=document.getElementById("includeNumber").checked;
+            let includeCharacters=document.getElementById("includeCharacters").checked;
+            let nicknameNumber=parseInt(document.getElementById("nicknameNumber").value);
+            
+            if(name===''){
+                alert("please enter something in empty fields");
+                return;
+            }
+            if(word===''){
+                alert("please enter something in empty fields");
+                return;
+            }
+            
+            
+            if(length<=0){
+                alert("Please enter a valid length");
+                return;
+            }
+
+            let charset='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+            const numbers='1234567890';
+            const characters='!@#$%^&';
+            
+            
+            for(let f=0;f<nicknameNumber;f++){
+                let threeLetters=name.substring(0, 3);
+            let generateName=word+threeLetters;
+            if(includeNumber){
+                charset+=numbers;
+            }
+            if(includeCharacters){
+                charset+=characters;
+                    
+            }
+                for(let i=0;i<length;i++){
+                    let randomIndex=Math.floor(Math.random()*charset.length);
+                    let randomCharset=charset[randomIndex];
+                    generateName+=randomCharset;
+                }
+                    
+                
+                document.getElementById('div2').innerHTML+="The random name is: "+generateName+"    ";
+                
+                }
+                console.log("nickname number: "+nicknameNumber);
+            }
+            
+    </script>
+</body>
+</html>

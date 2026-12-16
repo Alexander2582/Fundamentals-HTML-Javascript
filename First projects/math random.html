@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<input type="button" value="random city" onclick="randomCity();"/>
+<div id="one"></div>
+<script>
+  function randomCity(){
+  let array=['Brussels', 'Paris', 'Madrid', 'New York', 'Amsterdam'];
+  let city=array[Math.floor(Math.random()*5)];
+  document.getElementById('one').innerHTML="The random city is "+city;
+  }
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('has title', async ({ page }) => {
+test('test', async ({ page }) => {
     await page.setDefaultTimeout(60000);
     await page.goto('https://www.hotel.info/');
     await page.click("//button[contains(text(),'Accept All Cookies')]");

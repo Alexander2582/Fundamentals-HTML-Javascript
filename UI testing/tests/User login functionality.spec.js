@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('has title', async ({ page }) => {
+test('test', async ({ page }) => {
   await page.goto('https://demoblaze.com/index.html');
   let logIn= await page.locator('#login2')
   await logIn.click();

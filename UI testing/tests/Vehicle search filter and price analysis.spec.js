@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('has title', async ({ page }) => {
+test('test', async ({ page }) => {
   page.setDefaultTimeout(60000);
   await page.goto('https://rus.auto24.ee/');
   let cookies= await page.locator('#onetrust-accept-btn-handler');

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { TIMEOUT } from 'dns';
 
-test('has title', async ({ page }) => {
+test('test', async ({ page }) => {
     await page.setDefaultTimeout(60000);
     await page.goto('https://www.roboform.com/password-generator');
     await page.click("//span[@class='got-it']");
